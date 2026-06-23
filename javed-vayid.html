@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Javed Vayid Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--violet:#6C47E8;--violet-dark:#5536C9;--violet-deep:#1A1230;--lavender:#F4F1FC;--lavender-2:#ECE7FB;--white:#FFFFFF;--ink:#1A1230;--muted:#6B6480;--line:#E7E2F2;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:'Fraunces',serif;line-height:1.1;letter-spacing:-.02em;font-weight:600}
+.container{max-width:1140px;margin:0 auto;padding:0 32px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--violet)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;border-radius:12px;padding:16px 28px;text-decoration:none;transition:.25s;cursor:pointer;border:none}
+.btn-primary{background:var(--violet);color:#fff;box-shadow:0 8px 24px rgba(108,71,232,.28)}
+.btn-primary:hover{background:var(--violet-dark);transform:translateY(-2px);box-shadow:0 12px 30px rgba(108,71,232,.36)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(255,255,255,.18)}
+.btn-outline{background:transparent;color:var(--violet);border:1.5px solid var(--violet)}
+.btn-outline:hover{background:var(--violet);color:#fff;transform:translateY(-2px)}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(26,18,48,.85);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{font-family:'Fraunces',serif;font-weight:600;font-size:22px;color:#fff;text-decoration:none}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;color:#fff;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(120deg,#1A1230 0%,#2C1D5C 55%,#4730A8 100%)}
+.hero-bg:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 30%,rgba(108,71,232,.55),transparent 55%)}
+.hero .container{position:relative;z-index:2;padding-top:120px;padding-bottom:80px}
+.hero h1{font-size:clamp(40px,6vw,76px);font-weight:600;max-width:15ch;margin:22px 0 24px}
+.hero p{font-size:19px;color:rgba(255,255,255,.78);max-width:54ch;margin-bottom:38px}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+.trust{margin-top:48px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+section{padding:110px 0}
+.bg-lav{background:var(--lavender)}
+.section-head{text-align:center;max-width:680px;margin:0 auto 60px}
+.section-head h2{font-size:clamp(32px,4.5vw,52px);margin:14px 0 18px}
+.section-head p{color:var(--muted);font-size:18px}
+.logos{padding:54px 0;background:#fff;border-bottom:1px solid var(--line)}
+.logos-label{text-align:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:26px}
+.logos-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:40px}
+.logos-row span{font-family:'Fraunces',serif;font-size:20px;color:#B7B0C9;font-weight:600}
+.video-wrap{max-width:840px;margin:0 auto}
+.video-box{aspect-ratio:16/9;border-radius:20px;background:linear-gradient(135deg,#1A1230,#3A2780);display:flex;align-items:center;justify-content:center;box-shadow:0 30px 70px rgba(43,28,90,.28)}
+.play{width:84px;height:84px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.play:after{content:"";border-left:24px solid var(--violet);border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+.video-cap{text-align:center;color:var(--muted);margin:18px 0 30px;font-size:14px}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.story-img{aspect-ratio:4/5;border-radius:20px;background:linear-gradient(160deg,#3A2780,#6C47E8);box-shadow:0 30px 60px rgba(43,28,90,.22)}
+.story h2{font-size:clamp(30px,4vw,46px);margin-bottom:18px}
+.story .lead{color:var(--violet);font-weight:600;font-size:18px;margin-bottom:18px}
+.story p{color:var(--muted);margin-bottom:16px;font-size:16px}
+.story .strong{color:var(--ink);font-weight:600}
+.story .tags{font-size:13px;color:var(--muted);margin:18px 0 26px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.stat{padding:36px 18px;background:#fff;border:1px solid var(--line);border-radius:18px}
+.stat .num{font-family:'Fraunces',serif;font-size:46px;font-weight:600;color:var(--violet)}
+.stat .lbl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(43,28,90,.1);border-color:#D9D0F2}
+.card .ic{width:46px;height:46px;border-radius:12px;background:var(--lavender-2);display:flex;align-items:center;justify-content:center;color:var(--violet);font-weight:700;margin-bottom:18px;font-size:20px}
+.card h3{font-size:21px;margin-bottom:10px;font-weight:600}
+.card p{color:var(--muted);font-size:15px}
+.center-cta{text-align:center;margin-top:54px}
+.center-cta .sub{color:var(--muted);font-size:14px;margin-top:14px}
+.mission{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:900px;margin:0 auto;text-align:center}
+.mission .col h3{color:var(--violet);font-size:22px;margin-bottom:12px}
+.mission .col p{color:var(--muted)}
+.mission .ic{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:var(--lavender-2);display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--violet)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.testi{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:32px;color:#fff}
+.testi .q{font-family:'Fraunces',serif;font-size:19px;line-height:1.4;margin-bottom:22px}
+.testi .name{font-weight:600}.testi .role{color:rgba(255,255,255,.6);font-size:14px;margin-top:2px}
+.testi .city{font-size:11px;letter-spacing:.14em;color:#C9B8FF;text-transform:uppercase;margin-top:10px}
+.dark{background:var(--violet-deep);color:#fff}
+.dark .section-head h2{color:#fff}.dark .section-head p{color:rgba(255,255,255,.7)}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:980px;margin:0 auto}
+.fit-col{background:#fff;border:1px solid var(--line);border-radius:18px;padding:36px}
+.fit-col h3{font-size:22px;margin-bottom:22px}
+.fit ul{list-style:none}
+.fit li{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px;color:var(--ink);font-size:15px}
+.fit .yes .m{color:var(--violet);font-weight:700}
+.fit .no .m{color:#C9C2DA;font-weight:700}.fit .no li{color:var(--muted)}
+.discover{max-width:760px;margin:0 auto}
+.discover .point{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:14px;font-size:16px}
+.discover .point .m{color:var(--violet);font-weight:700;flex-shrink:0}
+.faq{max-width:820px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:24px 0;font-size:17px;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:inherit}
+.faq-q .chev{color:var(--violet);transition:.3s}
+.faq-a{max-height:0;overflow:hidden;transition:.35s;color:var(--muted)}
+.faq-item.open .faq-a{max-height:200px;padding-bottom:24px}
+.faq-item.open .chev{transform:rotate(180deg)}
+footer{background:var(--violet-deep);color:#fff;padding:64px 0 40px}
+.foot-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.1)}
+.foot-links{display:flex;gap:28px}
+.foot-links a{color:rgba(255,255,255,.65);text-decoration:none;font-size:14px}
+.foot-links a:hover{color:#fff}
+.foot-bottom{text-align:center;color:rgba(255,255,255,.45);font-size:13px;padding-top:26px}
+@media(max-width:860px){.story,.stats,.grid2,.mission,.testi-grid,.fit{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}section{padding:72px 0}.hero h1{font-size:42px}}
+</style></head><body>
+<nav><div class="container nav-inner"><a href="#" class="logo">Javed Vayid</a><a href="/inscription-masterclass" class="btn btn-ghost">Masterclass offerte &rarr;</a></div></nav>
+<header class="hero"><div class="hero-bg"></div><div class="container">
+<span class="eyebrow" style="color:#C9B8FF">Javed Vayid Academy</span>
+<h1>Avoir une vision 360 sur l'&eacute;v&eacute;nementiel.</h1>
+<p>Apr&egrave;s 15 ans dans l'&eacute;v&eacute;nementiel premium. De Pure Music Festival au Nikki Beach, en passant par Sofitel et Caesar Palace. Je transmets aujourd'hui la m&eacute;thode compl&egrave;te pour r&eacute;ussir dans l'&eacute;v&eacute;nementiel.</p>
+<div class="hero-cta"><a href="/inscription-masterclass" class="btn btn-primary">Acc&eacute;der &agrave; la masterclass offerte &rarr;</a><a href="/candidature" class="btn btn-ghost">Candidater au programme</a></div>
+<div class="trust">Vu dans &middot; Forbes &middot; UAE Times &middot; Dubai Magazine</div></div></header>
+<div class="logos"><div class="container"><div class="logos-label">Ils parlent de moi</div>
+<div class="logos-row"><span>Forbes</span><span>Business Mag</span><span>Gulf Articles</span><span>UAE Times</span><span>Dubai Magazine</span></div>
+<div class="logos-label" style="margin-top:40px">Partenaires</div>
+<div class="logos-row"><span>Caesars Palace</span><span>St Regis</span><span>Nikki Beach</span><span>Sofitel</span><span>Novotel</span><span>M&ouml;venpick</span><span>Accor</span></div></div></div>
+<section class="bg-lav"><div class="container"><div class="section-head"><span class="eyebrow">Masterclass offerte</span><h2>La m&eacute;thode que j'applique depuis 15 ans.</h2><p>25 minutes pour comprendre comment je passe du club au festival international.</p></div>
+<div class="video-wrap"><div class="video-box"><div class="play"></div></div><div class="video-cap">Teaser &middot; 90 secondes</div><div style="text-align:center"><a href="/inscription-masterclass" class="btn btn-primary">Acc&eacute;der &agrave; la masterclass (25 min) &rarr;</a></div></div></div></section>
+<section><div class="container"><div class="story"><div class="story-img"></div><div>
+<span class="eyebrow">15 ans &middot; 3 continents &middot; +600 &eacute;v&eacute;nements</span>
+<h2 style="margin-top:14px">D'un pub irlandais aux festivals internationaux.</h2>
+<p class="lead">Je n'ai pas commenc&eacute; en haut de l'affiche.</p>
+<p>J'ai d&eacute;but&eacute; derri&egrave;re le comptoir d'un pub, &agrave; apprendre ce qu'aucune &eacute;cole n'enseigne&nbsp;: lire une foule, construire une soir&eacute;e, faire revenir les gens.</p>
+<p>15 ans plus tard&nbsp;: le Pure Music Festival au Nikki Beach Dubai, le Sofitel, le Caesars Palace, et aujourd'hui le Caf&eacute; Del Mar Bali.</p>
+<p class="strong">Cette m&eacute;thode, je la transmets aujourd'hui.</p>
+<div class="tags">Pure Music Festival &middot; Nikki Beach &middot; Sofitel &middot; Caesars Palace &middot; Caf&eacute; Del Mar</div>
+<a href="#" class="btn btn-outline">Mes festivals et &eacute;v&eacute;nements &rarr;</a></div></div></div></section>
+<section class="bg-lav" style="padding:80px 0"><div class="container"><div class="stats">
+<div class="stat"><div class="num">+15</div><div class="lbl">Ann&eacute;es d'exp&eacute;rience</div></div>
+<div class="stat"><div class="num">+250K</div><div class="lbl">Clients par an</div></div>
+<div class="stat"><div class="num">+600</div><div class="lbl">&Eacute;v&eacute;nements organis&eacute;s</div></div>
+<div class="stat"><div class="num">+150</div><div class="lbl">Artistes book&eacute;s</div></div></div></div></section>
+<section><div class="container"><div class="section-head"><span class="eyebrow">La formation</span><h2>Ce que tu vas vraiment en retirer.</h2><p>Pas de th&eacute;orie. Une transformation concr&egrave;te de ton positionnement, de ton r&eacute;seau et de ta capacit&eacute; &agrave; produire du premium.</p></div>
+<div class="grid2">
+<div class="card"><div class="ic">1</div><h3>Cr&eacute;er un &eacute;v&eacute;nement de A &agrave; Z</h3><p>De l'id&eacute;e au sold-out&nbsp;: booking, production, s&eacute;curit&eacute;, billetterie, jour J.</p></div>
+<div class="card"><div class="ic">2</div><h3>Acc&eacute;der &agrave; un r&eacute;seau VIP</h3><p>Mes contacts d'agences, h&ocirc;tels et lieux premium &agrave; Bali, Duba&iuml; et &agrave; l'international.</p></div>
+<div class="card"><div class="ic">3</div><h3>Booker des artistes internationaux</h3><p>Les codes des agences, le juste prix, la n&eacute;gociation &mdash; sans te faire avoir.</p></div>
+<div class="card"><div class="ic">4</div><h3>Construire ta marque &eacute;v&eacute;nementielle</h3><p>Un positionnement clair et une identit&eacute; forte pour exister dans un march&eacute; satur&eacute;.</p></div>
+<div class="card"><div class="ic">5</div><h3>Un accompagnement personnalis&eacute;</h3><p>Sessions live et conseils directs sur tes projets en cours. Jamais bloqu&eacute;.</p></div>
+<div class="card"><div class="ic">6</div><h3>Gagner des ann&eacute;es d'apprentissage</h3><p>15 ans d'erreurs et de pivots compress&eacute;s en quelques mois.</p></div></div>
+<div class="center-cta"><a href="/candidature" class="btn btn-primary">Candidater au programme &rarr;</a><div class="sub">S&eacute;lection personnelle &middot; R&eacute;ponse sous 48h</div></div></div></section>
+<section class="bg-lav"><div class="container"><div class="section-head"><h2>Ma mission aujourd'hui</h2></div>
+<div class="mission"><div class="col"><div class="ic">&#9678;</div><h3>Mission</h3><p>Former la nouvelle g&eacute;n&eacute;ration d'organisateurs, s&eacute;lectionn&eacute;e avec exigence et form&eacute;e &agrave; mes m&eacute;thodes.</p></div>
+<div class="col"><div class="ic">&#10547;</div><h3>Vision</h3><p>Un succ&egrave;s orient&eacute; clients autour de 4 piliers&nbsp;: le lieu, les artistes, la production et le marketing.</p></div></div></div></section>
+<section class="dark"><div class="container"><div class="section-head"><span class="eyebrow" style="color:#C9B8FF">Ils ont appliqu&eacute; la m&eacute;thode</span><h2>Des r&eacute;sultats concrets, par des gens comme toi.</h2></div>
+<div class="testi-grid">
+<div class="testi"><div class="q">"La m&eacute;thode est claire, directe, sans bullshit."</div><div class="name">Marc D.</div><div class="role">Premier festival en 8 mois</div><div class="city">Paris</div></div>
+<div class="testi"><div class="q">"J'ai appliqu&eacute; exactement ce que Javed enseigne."</div><div class="name">Sarah K.</div><div class="role">Event Sofitel en 4 mois</div><div class="city">Dubai</div></div>
+<div class="testi"><div class="q">"Ancien form&eacute; devenu acteur majeur du milieu."</div><div class="name">Thomas L.</div><div class="role">R&eacute;f&eacute;rence reconnue</div><div class="city">Bali</div></div></div></div></section>
+<section><div class="container"><div class="section-head"><span class="eyebrow">Ce programme est-il fait pour toi&nbsp;?</span><h2>Sois honn&ecirc;te avec toi-m&ecirc;me.</h2></div>
+<div class="fit"><div class="fit-col yes"><h3>C'est pour toi si</h3><ul>
+<li><span class="m">&#10003;</span> Tu veux te former &agrave; l'&eacute;v&eacute;nementiel de A &agrave; Z</li>
+<li><span class="m">&#10003;</span> Tu cherches un mentor expert, pr&ecirc;t &agrave; t'accompagner</li>
+<li><span class="m">&#10003;</span> Tu veux allier business et libert&eacute;</li>
+<li><span class="m">&#10003;</span> Tu es pr&ecirc;t &agrave; t'investir, vraiment</li></ul></div>
+<div class="fit-col no"><h3>Ce n'est pas pour toi si</h3><ul>
+<li><span class="m">&#10007;</span> Tu cherches une formule magique sans travail</li>
+<li><span class="m">&#10007;</span> Tu ne comptes pas vraiment te lancer</li>
+<li><span class="m">&#10007;</span> Tu veux juste un job salari&eacute; stable</li>
+<li><span class="m">&#10007;</span> Tu cherches une formation &agrave; 97&euro;</li></ul></div></div>
+<div class="center-cta"><a href="/inscription-masterclass" class="btn btn-outline">D&eacute;couvrir la m&eacute;thode &rarr;</a></div></div></section>
+<section class="bg-lav"><div class="container"><div class="section-head"><span class="eyebrow">Dans la masterclass offerte</span><h2>Ce que tu d&eacute;couvres en 25 min.</h2></div>
+<div class="discover">
+<div class="point"><span class="m">&rarr;</span> Les 3 erreurs fatales qui plombent 95% des d&eacute;butants</div>
+<div class="point"><span class="m">&rarr;</span> Comment booker des artistes internationaux sans budget de major</div>
+<div class="point"><span class="m">&rarr;</span> Le syst&egrave;me qui m'a fait passer du club au festival</div>
+<div class="point"><span class="m">&rarr;</span> Pourquoi ton pays, ton &acirc;ge ou ton r&eacute;seau ne sont pas le probl&egrave;me</div>
+<div style="text-align:center;margin-top:34px"><a href="/inscription-masterclass" class="btn btn-primary">Acc&eacute;der &agrave; la masterclass offerte &rarr;</a></div></div></div></section>
+<section><div class="container"><div class="section-head"><h2>Des questions&nbsp;?</h2></div>
+<div class="faq" id="faq">
+<div class="faq-item"><button class="faq-q">Je n'ai aucune exp&eacute;rience, est-ce possible&nbsp;?<span class="chev">&#8964;</span></button><div class="faq-a"><p style="padding-top:4px">Oui. La m&eacute;thode s'adapte &agrave; ton niveau. Ce qui compte&nbsp;: l'ambition et l'engagement.</p></div></div>
+<div class="faq-item"><button class="faq-q">Je ne vis pas &agrave; Bali ni Duba&iuml;. &Ccedil;a marche&nbsp;?<span class="chev">&#8964;</span></button><div class="faq-a"><p style="padding-top:4px">Absolument. C'est une approche, pas une localisation. Des form&eacute;s op&egrave;rent depuis Paris ou Bruxelles.</p></div></div>
+<div class="faq-item"><button class="faq-q">Combien de temps avant de rentabiliser&nbsp;?<span class="chev">&#8964;</span></button><div class="faq-a"><p style="padding-top:4px">Les plus rapides montent leur premier event payant en 4-6 mois. &Ccedil;a d&eacute;pend de ton investissement.</p></div></div>
+<div class="faq-item"><button class="faq-q">C'est quoi exactement dans le programme&nbsp;?<span class="chev">&#8964;</span></button><div class="faq-a"><p style="padding-top:4px">La masterclass r&eacute;pond pr&eacute;cis&eacute;ment &agrave; cette question. Acc&egrave;des-y pour d&eacute;couvrir la m&eacute;thode compl&egrave;te.</p></div></div>
+<div class="faq-item"><button class="faq-q">Combien &ccedil;a co&ucirc;te&nbsp;?<span class="chev">&#8964;</span></button><div class="faq-a"><p style="padding-top:4px">Chaque parcours est &eacute;tudi&eacute; individuellement lors d'un appel, apr&egrave;s la masterclass. Aucun prix affich&eacute; ici.</p></div></div>
+</div></div></section>
+<footer><div class="container"><div class="foot-inner"><div class="logo">Javed Vayid</div>
+<div class="foot-links"><a href="#">Mentions l&eacute;gales</a><a href="#">CGV</a><a href="#">Confidentialit&eacute;</a><a href="#">Instagram</a></div></div>
+<div class="foot-bottom">&copy; 2026 Javed Vayid &middot; Tous droits r&eacute;serv&eacute;s</div></div></footer>
+<script>document.querySelectorAll('.faq-q').forEach(b=>b.addEventListener('click',()=>{b.parentElement.classList.toggle('open')}));</script>
+</body></html>
